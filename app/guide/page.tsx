@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export default function Guide(){return <div className="container"><div><p className="eyebrow">LEARNING GUIDE</p><h1>演習ガイド</h1></div><section className="panel"><h2>演習の進め方</h2><ol><li>演習一覧から医療情報システムを選択する。</li><li>RED / BLUE チームとステージを選択する。</li><li>help、ls、cat ファイル名で模擬証拠を調査する。</li><li>設問の回答を入力して提出する。</li><li>正解後の解説を確認する。</li></ol><p>模擬コマンドは help / ls / cat / status / clear のみです。実際のOSや外部システムにはアクセスしません。</p><br/><Link className="button" href="/medical">演習を開始 →</Link></section></div>}

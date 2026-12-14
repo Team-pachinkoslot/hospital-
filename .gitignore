@@ -1,4 +1,6 @@
 node_modules/
 .next/
+.nuxt/
+.output/
 .vercel/
 .env*

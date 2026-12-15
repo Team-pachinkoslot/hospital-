@@ -241,7 +241,7 @@ footer { background: var(--deep); color: #9fbfc0; margin-top: 24px; }
 .panel .panel { box-shadow: none; background: #f7fbfa; padding: 18px; }
 
 .detail-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 22px; align-items: start; }
-.detail-grid aside .panel:first-child { border-top: 4px solid var(--accent); position: sticky; top: 96px; }
+.detail-grid aside .panel:first-child { border-top: 4px solid var(--accent); }
 .stack { display: grid; gap: 20px; }
 
 .scope {

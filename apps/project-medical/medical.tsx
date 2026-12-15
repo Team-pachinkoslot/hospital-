@@ -9,7 +9,43 @@ export default function Medical(){
  useEffect(()=>{if(ready)try{localStorage.setItem(storage,JSON.stringify(done))}catch{}},[done,ready]);
  useEffect(()=>{if(terminal.current)terminal.current.scrollTop=terminal.current.scrollHeight},[output]);
  function select(next:string){requestId.current++;setBusy(false);setId(next);setOutput(['PROJECT MEDICAL / '+next,'help または ls で調査を開始してください。']);setCmd('');setAnswer('');setHint(false);setMessage('')}
- function run(e:FormEvent){e.preventDefault();const line=cmd.trim();if(!line)return;setCmd('');if(line==='clear'){setOutput([]);return}const [verb,...args]=line.split(/\s+/);let result='未対応のコマンドです。help を入力してください。';if(line==='help')result='help  コマンド一覧\nls    証拠ファイル一覧\ncat <filename>  ファイル表示\nstatus  演習状況\nclear  表示クリア';else if(line==='ls')result=Object.keys(active.files).join('\n');else if(verb==='cat'&&args.length===1)result=Object.prototype.hasOwnProperty.call(active.files,args[0])?active.files[args[0]]:'ファイルが見つかりません。';else if(line==='status')result=`${active.id} / ${active.title} / ${done.includes(id)?'クリア済み':'調査中'}`;setOutput(old=>[...old,'medical@lab:~$ '+line,result]);}
+ function run(e:FormEvent){
+  e.preventDefault();
+  const line=cmd.trim();
+  if(!line)return;
+  setCmd('');
+  if(line==='clear'){setOutput([]);return}
+  const [verb,...args]=line.split(/\s+/);
+  const fileContent=(filename:string)=>Object.prototype.hasOwnProperty.call(active.files,filename)?active.files[filename]:undefined;
+  let result='未対応のコマンドです。help を入力してください。';
+  if(line==='help')result='help  コマンド一覧\nls  証拠ファイル一覧\ncat <filename>  ファイル全体を表示\ngrep <keyword> <filename>  一致する行を検索\nhead <filename> [行数]  先頭を表示\ntail <filename> [行数]  末尾を表示\nwc -l <filename>  行数を表示\nstatus  演習状況\nclear  表示クリア';
+  else if(line==='ls')result=Object.keys(active.files).join('\n');
+  else if(verb==='cat'&&args.length===1)result=Object.prototype.hasOwnProperty.call(active.files,args[0])?active.files[args[0]]:'ファイルが見つかりません。';
+  else if(verb==='grep'&&args.length===2){
+   const content=fileContent(args[1]);
+   if(content===undefined)result='ファイルが見つかりません。';
+   else{
+    const matches=content.split(/\r?\n/).flatMap((text,index)=>text.toLowerCase().includes(args[0].toLowerCase())?[`${index+1}:${text}`]:[]);
+    result=matches.length?matches.join('\n'):'一致する行はありません。';
+   }
+  }
+  else if((verb==='head'||verb==='tail')&&(args.length===1||args.length===2)){
+   const content=fileContent(args[0]);
+   const count=args.length===2?Number(args[1]):10;
+   if(content===undefined)result='ファイルが見つかりません。';
+   else if(!Number.isInteger(count)||count<1||count>50)result='行数は1から50の整数で指定してください。';
+   else{
+    const lines=content.split(/\r?\n/);
+    result=(verb==='head'?lines.slice(0,count):lines.slice(-count)).join('\n');
+   }
+  }
+  else if(verb==='wc'&&args.length===2&&args[0]==='-l'){
+   const content=fileContent(args[1]);
+   result=content===undefined?'ファイルが見つかりません。':`${content.split(/\r?\n/).length} ${args[1]}`;
+  }
+  else if(line==='status')result=`${active.id} / ${active.title} / ${done.includes(id)?'クリア済み':'調査中'}`;
+  setOutput(old=>[...old,'medical@lab:~$ '+line,result]);
+ }
  async function submit(e:FormEvent){e.preventDefault();if(!answer.trim()||busy)return;const seq=++requestId.current;setBusy(true);setMessage('');try{const res=await fetch('/api/medical/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,answer})});if(!res.ok)throw Error();const data=await res.json();if(seq!==requestId.current)return;if(data.correct){setDone(old=>old.includes(id)?old:[...old,id]);setMessage('正解です。演習をクリアしました。')}else setMessage('不正解です。証拠をもう一度確認してください。')}catch{if(seq===requestId.current)setMessage('判定APIに接続できません。再度お試しください。')}finally{if(seq===requestId.current)setBusy(false)}}
  function download(file:string){const url=URL.createObjectURL(new Blob([active.files[file]],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
  const xp=cases.filter(c=>done.includes(c.id)).reduce((s,c)=>s+c.xp,0);

@@ -4,7 +4,7 @@
 
 body {
   margin: 0;
-  background: #070d14;
+  background: #050a10;
   color: #e1e9f3;
   font: 15px system-ui, sans-serif;
 }
@@ -13,7 +13,7 @@ aside {
   position: fixed;
   width: 220px;
   inset: 0 auto 0 0;
-  background: #0b141e;
+  background: #09121b;
   padding: 26px 18px;
   border-right: 1px solid #1e2a38;
 }
@@ -36,7 +36,7 @@ select {
   border: 1px solid #2a3b4a;
   border-radius: 7px;
   padding: 10px;
-  background: #111c28;
+  background: #0d1722;
   color: #e1e9f3;
 }
 
@@ -70,14 +70,14 @@ header {
 .hero,
 .tile,
 article {
-  background: #101a25;
-  border: 1px solid #20303e;
+  background: #0c151f;
+  border: 1px solid #1b2936;
   border-radius: 12px;
   padding: 22px;
 }
 
 .hero {
-  background: linear-gradient(110deg, #102923, #0f1924);
+  background: linear-gradient(110deg, #0b211c, #0b141e);
   margin: 22px 0;
 }
 
@@ -105,7 +105,7 @@ article {
 .glyph {
   font-size: 32px;
   color: #63e6b5;
-  background: #1a3039;
+  background: #12252d;
   padding: 18px;
   border-radius: 8px;
 }
@@ -123,8 +123,8 @@ article {
 }
 
 .primary {
-  background: #63e6b5;
-  color: #10251d;
+  background: #37b88b;
+  color: #061711;
   font-weight: bold;
   border: 0;
 }
@@ -132,7 +132,7 @@ article {
 pre {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  background: #0b111a;
+  background: #070c12;
   padding: 18px;
   border-radius: 8px;
   line-height: 1.8;

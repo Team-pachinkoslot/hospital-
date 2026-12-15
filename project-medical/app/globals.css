@@ -62,6 +62,9 @@ ol li::marker { color: var(--accent); font-weight: 700; }
   min-height: 72px;
 }
 .brand { display: flex; gap: 12px; align-items: center; font-weight: 700; font-size: 20px; line-height: 1.2; white-space: nowrap; }
+.brand-name { color: #dc2626; animation: brand-blink 1s steps(2, start) infinite; }
+@keyframes brand-blink { to { visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .brand-name { animation: none; } }
 .brand small { display: block; font-size: 10px; color: var(--muted); font-weight: 400; margin-top: 4px; letter-spacing: .04em; }
 .brand-mark {
   display: grid;
